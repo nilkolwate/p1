@@ -1,0 +1,311 @@
+.stepper-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  backdrop-filter: none;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.stepper-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.stepper-outer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  width: 100%;
+  max-width: 38rem;
+}
+
+.stepper-circle-container {
+  width: 100%;
+  border-radius: 20px;
+  background: rgba(11, 18, 24, 0.3);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(249, 115, 22, 0.1);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Subtle orange glow on the top border of the card */
+.stepper-circle-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #F97316, transparent);
+  opacity: 0.8;
+}
+
+.stepper-indicator-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  padding: 2.5rem 3rem;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stepper-indicator-wrap {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.stepper-indicator-wrap:last-child {
+  flex: 0;
+}
+
+.step-indicator {
+  position: relative;
+  z-index: 2;
+}
+
+.step-indicator-inner {
+  display: flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: 'Share Tech Mono', monospace;
+  font-weight: 600;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #7fa89a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.step-indicator.active .step-indicator-inner {
+  background-color: #F97316;
+  color: #000;
+  border-color: #F97316;
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.5);
+  transform: scale(1.1);
+}
+
+.step-indicator.complete .step-indicator-inner {
+  background-color: #F97316;
+  color: #000;
+  border-color: #F97316;
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.3);
+}
+
+.active-dot {
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: 50%;
+  background-color: #000;
+}
+
+.step-connector {
+  position: relative;
+  margin-left: 0.5rem;
+  margin-right: 0.5rem;
+  height: 2px;
+  flex: 1;
+  overflow: hidden;
+  background-color: #1a2a38;
+}
+
+.step-connector-inner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0%;
+  background-color: #F97316;
+  box-shadow: 0 0 10px #F97316;
+  transition: width 0.5s ease;
+}
+
+.step-connector.complete .step-connector-inner {
+  width: 100%;
+}
+
+.stepper-content-default {
+  position: relative;
+  overflow: hidden;
+  padding: 1rem 3rem;
+  min-height: 260px;
+}
+
+.stepper-step {
+  position: absolute;
+  top: 1rem;
+  left: 0;
+  width: 100%;
+  padding: 0 3rem;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: translateX(40px);
+  pointer-events: none;
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stepper-step.active {
+  position: relative;
+  top: 0;
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.stepper-step.exit-left {
+  position: absolute;
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+.stepper-step.exit-right {
+  position: absolute;
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+.stepper-footer-container {
+  padding: 0 3rem 2.5rem 3rem;
+}
+
+.stepper-footer-nav {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.stepper-footer-nav.end {
+  justify-content: flex-end;
+}
+
+.stepper-back-button {
+  transition: all 0.2s;
+  border-radius: 50px;
+  padding: 0.5rem 1.5rem;
+  color: #7fa89a;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.stepper-back-button:hover {
+  color: #e8f4f0;
+  border-color: #1a2a38;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.stepper-back-button.inactive {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.stepper-next-button {
+  font-family: 'NarutoFont', 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #000;
+  background: #F97316;
+  border: none;
+  padding: 12px 36px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.4), 0 0 40px rgba(249, 115, 22, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stepper-next-button:hover {
+  background: #ff9535;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(249, 115, 22, 0.6), 0 0 60px rgba(249, 115, 22, 0.2);
+}
+
+.stepper-next-button:active {
+  transform: translateY(0);
+}
+
+.stepper-next-button:disabled {
+  background-color: #1a2a38;
+  color: #3a5a4a;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.stepper-step h2 {
+  font-family: 'NarutoFont', 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #F97316;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  text-shadow: 0 0 20px rgba(249, 115, 22, 0.4);
+}
+
+.stepper-step p {
+  color: #7fa89a;
+  font-family: 'Barlow', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.stepper-input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #e8f4f0;
+  font-size: 15px;
+  margin-bottom: 1.25rem;
+  box-sizing: border-box;
+  font-family: 'Share Tech Mono', monospace;
+  transition: all 0.3s ease;
+}
+
+.stepper-input:focus {
+  outline: none;
+  border-color: #F97316;
+  background: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 0 1px #F97316, 0 0 15px rgba(249, 115, 22, 0.3);
+}
+
+.stepper-input::placeholder {
+  color: #3a5a4a;
+}
+
+.stepper-label {
+  display: block;
+  color: #7fa89a;
+  margin-bottom: 0.5rem;
+  font-size: 11px;
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

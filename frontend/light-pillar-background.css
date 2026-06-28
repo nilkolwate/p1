@@ -1,0 +1,53 @@
+#light-pillar-background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 18% 16%, rgba(249, 115, 22, 0.15), transparent 35%),
+    radial-gradient(circle at 82% 10%, rgba(255, 60, 0, 0.12), transparent 30%),
+    radial-gradient(circle at 50% 72%, rgba(208, 90, 11, 0.10), transparent 45%);
+}
+
+#light-pillar-background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(2, 2, 3, 0.4), rgba(2, 2, 3, 0.85)),
+    radial-gradient(circle at center, transparent 0%, rgba(2, 2, 3, 0.3) 50%, rgba(2, 2, 3, 0.95) 100%);
+}
+
+#light-pillar-background .light-pillar-container,
+#light-pillar-background.light-pillar-fallback {
+  position: absolute;
+  inset: 0;
+}
+
+#light-pillar-background .light-pillar-container {
+  opacity: 0.85;
+  filter: saturate(1.2) hue-rotate(-15deg); /* Shift the original purple canvas towards orange if possible, otherwise we rely on the overlay */
+  mix-blend-mode: screen;
+}
+
+#light-pillar-background .light-pillar-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#light-pillar-background.light-pillar-fallback {
+  background:
+    radial-gradient(circle at 50% 24%, rgba(249, 115, 22, 0.25), transparent 25%),
+    radial-gradient(circle at 56% 35%, rgba(255, 60, 0, 0.15), transparent 30%),
+    #020202;
+}
+
+.topbar,
+.layout {
+  position: relative;
+  z-index: 1;
+}
+
+/* We removed the redundant hardcoded glass classes here because they are handled beautifully in style.css now */

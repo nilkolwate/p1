@@ -1,0 +1,89 @@
+/* ══════════════════════════════════════════════════════════════════════════ */
+/*  MAGIC BENTO — Border glow + particle effects on existing components       */
+/* ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. CSS custom property defaults set on every affected card ──────────── */
+.mb-glow-card {
+  --glow-x: 50%;
+  --glow-y: 50%;
+  --glow-intensity: 0;
+  --glow-radius: 300px;
+
+  /* ensure ::after can render */
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* ── 2. Kill the colored left-bar on kpi-cards (the "green light") ───────── */
+.kpi-card.mb-glow-card::before {
+  display: none !important;
+}
+
+/* ── 3. Override green hover border + glow on resource cards ─────────────── */
+.resource-card.mb-glow-card:hover {
+  border-color: rgba(132, 0, 255, 0.35) !important;
+  background: var(--bg-card-2) !important;
+  box-shadow: none !important;
+}
+
+/* ── 4. The border glow pseudo-element — traces the card border exactly ───── */
+/*
+   How the mask trick works:
+   • padding: Npx  → creates an Npx "border zone" inside the element
+   • gradient fills the whole ::after area from the cursor position
+   • mask subtracts the content-box, leaving ONLY the border strip visible
+   → The glow appears precisely along the card's border edge, not the fill
+*/
+.mb-glow-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  /* border strip width — keep thin to match screenshot */
+  background: radial-gradient(var(--glow-radius) circle at var(--glow-x) var(--glow-y),
+      rgba(132, 0, 255, calc(var(--glow-intensity) * 1.0)) 0%,
+      rgba(132, 0, 255, calc(var(--glow-intensity) * 0.55)) 35%,
+      transparent 65%);
+  border-radius: inherit;
+
+  /* mask: show ONLY the border strip */
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.2s ease;
+}
+
+/* ── 5. Subtle purple-tinted border at rest (matches screenshot default) ─── */
+.kpi-card.mb-glow-card,
+.savings-hero.mb-glow-card,
+.resource-card.mb-glow-card {
+  border-color: rgba(132, 0, 255, 0.18) !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+/* ── 6. Box-shadow glow on hover (outer bloom) ───────────────────────────── */
+.mb-glow-card:hover {
+  box-shadow:
+    0 0 0 1px rgba(132, 0, 255, 0.3),
+    0 4px 24px rgba(80, 0, 160, 0.25) !important;
+}
+
+/* ── 7. Particle overflow clipping ──────────────────────────────────────────*/
+.particle-container {
+  overflow: hidden !important;
+}
+
+/* ── 8. Global spotlight blob ────────────────────────────────────────────── */
+.mb-global-spotlight {
+  mix-blend-mode: screen;
+  will-change: left, top, opacity;
+  pointer-events: none;
+}

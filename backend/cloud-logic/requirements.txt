@@ -1,0 +1,6 @@
+azure-mgmt-costmanagement==4.0.1
+azure-mgmt-compute==33.0.0
+azure-mgmt-monitor==6.0.2
+azure-identity==1.16.0
+python-dotenv==1.0.1
+requests==2.32.3
